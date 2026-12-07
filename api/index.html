@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Focos de queimada no Pará</title>
+<style>body{font:16px system-ui;max-width:920px;margin:4vh auto;padding:0 1rem;color:#263733;background:#f8f8f2}header{border-bottom:3px solid #517652}form{display:flex;gap:1rem;align-items:end;flex-wrap:wrap;margin:1rem 0}label{display:grid}select,input,button{padding:.55rem;font:inherit}button{cursor:pointer}svg{background:#e6eee4;width:100%;max-height:65vh}strong{color:#274c39}</style>
+<header><h1>Focos de queimada no Pará</h1><p>INPE / BDQueimadas · satélite de referência · 2025</p></header>
+<form><label>Início<input required type="date" id="a" value="2025-01-01" min="2025-01-01" max="2025-12-31"></label>
+<label>Fim<input required type="date" id="b" value="2025-12-31" min="2025-01-01" max="2025-12-31"></label>
+<button>Processar 144 municípios</button><button type="button" id="retry" hidden>Reenviar mesmo pedido</button></form>
+<p id="status" aria-live="polite"></p><label>Município<select id="city" disabled></select></label>
+<p id="count"></p><svg id="map" viewBox="0 0 800 420" role="img" aria-label="Mapa de pontos em longitude e latitude"></svg>
+<p>Um ponto por registro. A visualização usa as coordenadas do INPE em uma grade esquemática, sem limites municipais. Zero significa ausência de registros no recorte, não ausência comprovada de queimadas.</p>
+<script>
+const $=id=>document.getElementById(id); let ticket=0,pending=null;
+async function req(path,opts){const r=await fetch(path,opts);const d=await r.json();if(!r.ok)throw Error(d.erro);return d}
+const ns='http://www.w3.org/2000/svg';
+function draw(d){const s=$('map');s.replaceChildren();if(!d.focos)return;
+ const p=d.mapa.features.map(f=>f.geometry.coordinates);
+ const xs=p.map(a=>a[0]),ys=p.map(a=>a[1]);
+ const x=Math.min(...xs),y=Math.min(...ys),dx=Math.max(Math.max(...xs)-x, .02),dy=Math.max(Math.max(...ys)-y,.02);
+ function node(tag,attrs,t){const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(t)n.textContent=t;s.append(n)}
+ for(let i=0;i<=5;i++){const ax=70+i*127,ay=360-i*64;node('line',{x1:ax,y1:40,x2:ax,y2:360,stroke:'#a7baa4'});node('line',{x1:70,y1:ay,x2:705,y2:ay,stroke:'#a7baa4'});node('text',{x:ax,y:380,'text-anchor':'middle'},(x+i*dx/5).toFixed(2)+'°');node('text',{x:63,y:ay+4,'text-anchor':'end'},(y+i*dy/5).toFixed(2)+'°')}
+ for(const [lon,lat] of p)node('circle',{cx:70+635*(lon-x)/dx,cy:360-320*(lat-y)/dy,r:2.7,fill:'#a64924',opacity:.66});
+}
+$('city').onchange=async()=>{const key=ticket,value=$('city').value;
+ try{const d=await req(value);if(key!==ticket||value!==$('city').value)return;
+ $('count').textContent=d.municipio+': '+d.focos+' focos';draw(d)}catch(e){$('count').textContent=e.message}};
+async function run(){
+ const key=++ticket;$('retry').hidden=true;$('city').disabled=true;$('city').replaceChildren();$('map').replaceChildren();$('count').textContent='';
+ $('status').textContent='Enviando pedido...';
+ try{const j=await req('/jobs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pending)});
+ for(let i=0;i<160&&key===ticket;i++){const d=await req(j.consulta);if(key!==ticket)return;
+ $('status').textContent=d.concluidos+' de '+d.esperados+' municípios processados · '+j.job.slice(0,8);
+ const ready=d.municipios.filter(m=>m.pronto).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
+ const prev=$('city').value;
+ $('city').replaceChildren(new Option('Escolha um município','',true,false),...ready.map(m=>new Option(m.nome,m.url)));
+ if(ready.some(m=>m.url===prev))$('city').value=prev;
+ $('city').disabled=!ready.length;
+ if(d.completo)return;await new Promise(r=>setTimeout(r,2000))}
+ if(key===ticket)throw Error('Ainda não terminou. Confira a fila ou reenvie o pedido.');
+ }catch(e){if(key!==ticket)return;$('status').textContent=e.message;$('retry').hidden=false}
+}
+$('retry').onclick=run;
+document.querySelector('form').onsubmit=e=>{e.preventDefault();const bytes=crypto.getRandomValues(new Uint8Array(16));const token=[...bytes].map(x=>x.toString(16).padStart(2,'0')).join('');
+ pending={inicio:$('a').value,fim:$('b').value,chave:token};run()};
+</script></html>

@@ -1,0 +1,722 @@
+[
+  {
+    "codigo_ibge": 1500107,
+    "municipio": "Abaetetuba",
+    "focos_ref_2025": 17
+  },
+  {
+    "codigo_ibge": 1500131,
+    "municipio": "Abel Figueiredo",
+    "focos_ref_2025": 26
+  },
+  {
+    "codigo_ibge": 1500206,
+    "municipio": "Acará",
+    "focos_ref_2025": 233
+  },
+  {
+    "codigo_ibge": 1500305,
+    "municipio": "Afuá",
+    "focos_ref_2025": 4
+  },
+  {
+    "codigo_ibge": 1500347,
+    "municipio": "Água Azul do Norte",
+    "focos_ref_2025": 81
+  },
+  {
+    "codigo_ibge": 1500404,
+    "municipio": "Alenquer",
+    "focos_ref_2025": 295
+  },
+  {
+    "codigo_ibge": 1500503,
+    "municipio": "Almeirim",
+    "focos_ref_2025": 243
+  },
+  {
+    "codigo_ibge": 1500602,
+    "municipio": "Altamira",
+    "focos_ref_2025": 732
+  },
+  {
+    "codigo_ibge": 1500701,
+    "municipio": "Anajás",
+    "focos_ref_2025": 1
+  },
+  {
+    "codigo_ibge": 1500800,
+    "municipio": "Ananindeua",
+    "focos_ref_2025": 0
+  },
+  {
+    "codigo_ibge": 1500859,
+    "municipio": "Anapu",
+    "focos_ref_2025": 372
+  },
+  {
+    "codigo_ibge": 1500909,
+    "municipio": "Augusto Corrêa",
+    "focos_ref_2025": 116
+  },
+  {
+    "codigo_ibge": 1500958,
+    "municipio": "Aurora do Pará",
+    "focos_ref_2025": 65
+  },
+  {
+    "codigo_ibge": 1501006,
+    "municipio": "Aveiro",
+    "focos_ref_2025": 260
+  },
+  {
+    "codigo_ibge": 1501105,
+    "municipio": "Bagre",
+    "focos_ref_2025": 55
+  },
+  {
+    "codigo_ibge": 1501204,
+    "municipio": "Baião",
+    "focos_ref_2025": 186
+  },
+  {
+    "codigo_ibge": 1501253,
+    "municipio": "Bannach",
+    "focos_ref_2025": 36
+  },
+  {
+    "codigo_ibge": 1501303,
+    "municipio": "Barcarena",
+    "focos_ref_2025": 11
+  },
+  {
+    "codigo_ibge": 1501402,
+    "municipio": "Belém",
+    "focos_ref_2025": 0
+  },
+  {
+    "codigo_ibge": 1501451,
+    "municipio": "Belterra",
+    "focos_ref_2025": 28
+  },
+  {
+    "codigo_ibge": 1501501,
+    "municipio": "Benevides",
+    "focos_ref_2025": 0
+  },
+  {
+    "codigo_ibge": 1501576,
+    "municipio": "Bom Jesus do Tocantins",
+    "focos_ref_2025": 97
+  },
+  {
+    "codigo_ibge": 1501600,
+    "municipio": "Bonito",
+    "focos_ref_2025": 17
+  },
+  {
+    "codigo_ibge": 1501709,
+    "municipio": "Bragança",
+    "focos_ref_2025": 96
+  },
+  {
+    "codigo_ibge": 1501725,
+    "municipio": "Brasil Novo",
+    "focos_ref_2025": 111
+  },
+  {
+    "codigo_ibge": 1501758,
+    "municipio": "Brejo Grande do Araguaia",
+    "focos_ref_2025": 19
+  },
+  {
+    "codigo_ibge": 1501782,
+    "municipio": "Breu Branco",
+    "focos_ref_2025": 177
+  },
+  {
+    "codigo_ibge": 1501808,
+    "municipio": "Breves",
+    "focos_ref_2025": 11
+  },
+  {
+    "codigo_ibge": 1501907,
+    "municipio": "Bujaru",
+    "focos_ref_2025": 38
+  },
+  {
+    "codigo_ibge": 1502004,
+    "municipio": "Cachoeira do Arari",
+    "focos_ref_2025": 39
+  },
+  {
+    "codigo_ibge": 1501956,
+    "municipio": "Cachoeira do Piriá",
+    "focos_ref_2025": 155
+  },
+  {
+    "codigo_ibge": 1502103,
+    "municipio": "Cametá",
+    "focos_ref_2025": 225
+  },
+  {
+    "codigo_ibge": 1502152,
+    "municipio": "Canaã dos Carajás",
+    "focos_ref_2025": 20
+  },
+  {
+    "codigo_ibge": 1502202,
+    "municipio": "Capanema",
+    "focos_ref_2025": 22
+  },
+  {
+    "codigo_ibge": 1502301,
+    "municipio": "Capitão Poço",
+    "focos_ref_2025": 151
+  },
+  {
+    "codigo_ibge": 1502400,
+    "municipio": "Castanhal",
+    "focos_ref_2025": 9
+  },
+  {
+    "codigo_ibge": 1502509,
+    "municipio": "Chaves",
+    "focos_ref_2025": 56
+  },
+  {
+    "codigo_ibge": 1502608,
+    "municipio": "Colares",
+    "focos_ref_2025": 1
+  },
+  {
+    "codigo_ibge": 1502707,
+    "municipio": "Conceição do Araguaia",
+    "focos_ref_2025": 244
+  },
+  {
+    "codigo_ibge": 1502756,
+    "municipio": "Concórdia do Pará",
+    "focos_ref_2025": 30
+  },
+  {
+    "codigo_ibge": 1502764,
+    "municipio": "Cumaru do Norte",
+    "focos_ref_2025": 290
+  },
+  {
+    "codigo_ibge": 1502772,
+    "municipio": "Curionópolis",
+    "focos_ref_2025": 29
+  },
+  {
+    "codigo_ibge": 1502806,
+    "municipio": "Curralinho",
+    "focos_ref_2025": 19
+  },
+  {
+    "codigo_ibge": 1502855,
+    "municipio": "Curuá",
+    "focos_ref_2025": 44
+  },
+  {
+    "codigo_ibge": 1502905,
+    "municipio": "Curuçá",
+    "focos_ref_2025": 22
+  },
+  {
+    "codigo_ibge": 1502939,
+    "municipio": "Dom Eliseu",
+    "focos_ref_2025": 197
+  },
+  {
+    "codigo_ibge": 1502954,
+    "municipio": "Eldorado do Carajás",
+    "focos_ref_2025": 50
+  },
+  {
+    "codigo_ibge": 1503002,
+    "municipio": "Faro",
+    "focos_ref_2025": 38
+  },
+  {
+    "codigo_ibge": 1503044,
+    "municipio": "Floresta do Araguaia",
+    "focos_ref_2025": 93
+  },
+  {
+    "codigo_ibge": 1503077,
+    "municipio": "Garrafão do Norte",
+    "focos_ref_2025": 105
+  },
+  {
+    "codigo_ibge": 1503093,
+    "municipio": "Goianésia do Pará",
+    "focos_ref_2025": 195
+  },
+  {
+    "codigo_ibge": 1503101,
+    "municipio": "Gurupá",
+    "focos_ref_2025": 19
+  },
+  {
+    "codigo_ibge": 1503200,
+    "municipio": "Igarapé-Açu",
+    "focos_ref_2025": 24
+  },
+  {
+    "codigo_ibge": 1503309,
+    "municipio": "Igarapé-Miri",
+    "focos_ref_2025": 47
+  },
+  {
+    "codigo_ibge": 1503408,
+    "municipio": "Inhangapi",
+    "focos_ref_2025": 6
+  },
+  {
+    "codigo_ibge": 1503457,
+    "municipio": "Ipixuna do Pará",
+    "focos_ref_2025": 249
+  },
+  {
+    "codigo_ibge": 1503507,
+    "municipio": "Irituia",
+    "focos_ref_2025": 45
+  },
+  {
+    "codigo_ibge": 1503606,
+    "municipio": "Itaituba",
+    "focos_ref_2025": 342
+  },
+  {
+    "codigo_ibge": 1503705,
+    "municipio": "Itupiranga",
+    "focos_ref_2025": 215
+  },
+  {
+    "codigo_ibge": 1503754,
+    "municipio": "Jacareacanga",
+    "focos_ref_2025": 249
+  },
+  {
+    "codigo_ibge": 1503804,
+    "municipio": "Jacundá",
+    "focos_ref_2025": 29
+  },
+  {
+    "codigo_ibge": 1503903,
+    "municipio": "Juruti",
+    "focos_ref_2025": 175
+  },
+  {
+    "codigo_ibge": 1504000,
+    "municipio": "Limoeiro do Ajuru",
+    "focos_ref_2025": 4
+  },
+  {
+    "codigo_ibge": 1504059,
+    "municipio": "Mãe do Rio",
+    "focos_ref_2025": 10
+  },
+  {
+    "codigo_ibge": 1504109,
+    "municipio": "Magalhães Barata",
+    "focos_ref_2025": 15
+  },
+  {
+    "codigo_ibge": 1504208,
+    "municipio": "Marabá",
+    "focos_ref_2025": 307
+  },
+  {
+    "codigo_ibge": 1504307,
+    "municipio": "Maracanã",
+    "focos_ref_2025": 50
+  },
+  {
+    "codigo_ibge": 1504406,
+    "municipio": "Marapanim",
+    "focos_ref_2025": 51
+  },
+  {
+    "codigo_ibge": 1504422,
+    "municipio": "Marituba",
+    "focos_ref_2025": 1
+  },
+  {
+    "codigo_ibge": 1504455,
+    "municipio": "Medicilândia",
+    "focos_ref_2025": 259
+  },
+  {
+    "codigo_ibge": 1504505,
+    "municipio": "Melgaço",
+    "focos_ref_2025": 7
+  },
+  {
+    "codigo_ibge": 1504604,
+    "municipio": "Mocajuba",
+    "focos_ref_2025": 90
+  },
+  {
+    "codigo_ibge": 1504703,
+    "municipio": "Moju",
+    "focos_ref_2025": 654
+  },
+  {
+    "codigo_ibge": 1504752,
+    "municipio": "Mojuí dos Campos",
+    "focos_ref_2025": 92
+  },
+  {
+    "codigo_ibge": 1504802,
+    "municipio": "Monte Alegre",
+    "focos_ref_2025": 358
+  },
+  {
+    "codigo_ibge": 1504901,
+    "municipio": "Muaná",
+    "focos_ref_2025": 47
+  },
+  {
+    "codigo_ibge": 1504950,
+    "municipio": "Nova Esperança do Piriá",
+    "focos_ref_2025": 50
+  },
+  {
+    "codigo_ibge": 1504976,
+    "municipio": "Nova Ipixuna",
+    "focos_ref_2025": 55
+  },
+  {
+    "codigo_ibge": 1505007,
+    "municipio": "Nova Timboteua",
+    "focos_ref_2025": 13
+  },
+  {
+    "codigo_ibge": 1505031,
+    "municipio": "Novo Progresso",
+    "focos_ref_2025": 169
+  },
+  {
+    "codigo_ibge": 1505064,
+    "municipio": "Novo Repartimento",
+    "focos_ref_2025": 514
+  },
+  {
+    "codigo_ibge": 1505106,
+    "municipio": "Óbidos",
+    "focos_ref_2025": 531
+  },
+  {
+    "codigo_ibge": 1505205,
+    "municipio": "Oeiras do Pará",
+    "focos_ref_2025": 162
+  },
+  {
+    "codigo_ibge": 1505304,
+    "municipio": "Oriximiná",
+    "focos_ref_2025": 292
+  },
+  {
+    "codigo_ibge": 1505403,
+    "municipio": "Ourém",
+    "focos_ref_2025": 41
+  },
+  {
+    "codigo_ibge": 1505437,
+    "municipio": "Ourilândia do Norte",
+    "focos_ref_2025": 51
+  },
+  {
+    "codigo_ibge": 1505486,
+    "municipio": "Pacajá",
+    "focos_ref_2025": 823
+  },
+  {
+    "codigo_ibge": 1505494,
+    "municipio": "Palestina do Pará",
+    "focos_ref_2025": 6
+  },
+  {
+    "codigo_ibge": 1505502,
+    "municipio": "Paragominas",
+    "focos_ref_2025": 333
+  },
+  {
+    "codigo_ibge": 1505536,
+    "municipio": "Parauapebas",
+    "focos_ref_2025": 22
+  },
+  {
+    "codigo_ibge": 1505551,
+    "municipio": "Pau D'Arco",
+    "focos_ref_2025": 96
+  },
+  {
+    "codigo_ibge": 1505601,
+    "municipio": "Peixe-Boi",
+    "focos_ref_2025": 19
+  },
+  {
+    "codigo_ibge": 1505635,
+    "municipio": "Piçarra",
+    "focos_ref_2025": 37
+  },
+  {
+    "codigo_ibge": 1505650,
+    "municipio": "Placas",
+    "focos_ref_2025": 192
+  },
+  {
+    "codigo_ibge": 1505700,
+    "municipio": "Ponta de Pedras",
+    "focos_ref_2025": 47
+  },
+  {
+    "codigo_ibge": 1505809,
+    "municipio": "Portel",
+    "focos_ref_2025": 629
+  },
+  {
+    "codigo_ibge": 1505908,
+    "municipio": "Porto de Moz",
+    "focos_ref_2025": 199
+  },
+  {
+    "codigo_ibge": 1506005,
+    "municipio": "Prainha",
+    "focos_ref_2025": 268
+  },
+  {
+    "codigo_ibge": 1506104,
+    "municipio": "Primavera",
+    "focos_ref_2025": 20
+  },
+  {
+    "codigo_ibge": 1506112,
+    "municipio": "Quatipuru",
+    "focos_ref_2025": 3
+  },
+  {
+    "codigo_ibge": 1506138,
+    "municipio": "Redenção",
+    "focos_ref_2025": 87
+  },
+  {
+    "codigo_ibge": 1506161,
+    "municipio": "Rio Maria",
+    "focos_ref_2025": 103
+  },
+  {
+    "codigo_ibge": 1506187,
+    "municipio": "Rondon do Pará",
+    "focos_ref_2025": 417
+  },
+  {
+    "codigo_ibge": 1506195,
+    "municipio": "Rurópolis",
+    "focos_ref_2025": 235
+  },
+  {
+    "codigo_ibge": 1506203,
+    "municipio": "Salinópolis",
+    "focos_ref_2025": 5
+  },
+  {
+    "codigo_ibge": 1506302,
+    "municipio": "Salvaterra",
+    "focos_ref_2025": 36
+  },
+  {
+    "codigo_ibge": 1506351,
+    "municipio": "Santa Bárbara do Pará",
+    "focos_ref_2025": 3
+  },
+  {
+    "codigo_ibge": 1506401,
+    "municipio": "Santa Cruz do Arari",
+    "focos_ref_2025": 9
+  },
+  {
+    "codigo_ibge": 1506500,
+    "municipio": "Santa Izabel do Pará",
+    "focos_ref_2025": 8
+  },
+  {
+    "codigo_ibge": 1506559,
+    "municipio": "Santa Luzia do Pará",
+    "focos_ref_2025": 31
+  },
+  {
+    "codigo_ibge": 1506583,
+    "municipio": "Santa Maria das Barreiras",
+    "focos_ref_2025": 370
+  },
+  {
+    "codigo_ibge": 1506609,
+    "municipio": "Santa Maria do Pará",
+    "focos_ref_2025": 8
+  },
+  {
+    "codigo_ibge": 1506708,
+    "municipio": "Santana do Araguaia",
+    "focos_ref_2025": 270
+  },
+  {
+    "codigo_ibge": 1506807,
+    "municipio": "Santarém",
+    "focos_ref_2025": 367
+  },
+  {
+    "codigo_ibge": 1506906,
+    "municipio": "Santarém Novo",
+    "focos_ref_2025": 24
+  },
+  {
+    "codigo_ibge": 1507003,
+    "municipio": "Santo Antônio do Tauá",
+    "focos_ref_2025": 6
+  },
+  {
+    "codigo_ibge": 1507102,
+    "municipio": "São Caetano de Odivelas",
+    "focos_ref_2025": 9
+  },
+  {
+    "codigo_ibge": 1507151,
+    "municipio": "São Domingos do Araguaia",
+    "focos_ref_2025": 30
+  },
+  {
+    "codigo_ibge": 1507201,
+    "municipio": "São Domingos do Capim",
+    "focos_ref_2025": 77
+  },
+  {
+    "codigo_ibge": 1507300,
+    "municipio": "São Félix do Xingu",
+    "focos_ref_2025": 829
+  },
+  {
+    "codigo_ibge": 1507409,
+    "municipio": "São Francisco do Pará",
+    "focos_ref_2025": 4
+  },
+  {
+    "codigo_ibge": 1507458,
+    "municipio": "São Geraldo do Araguaia",
+    "focos_ref_2025": 39
+  },
+  {
+    "codigo_ibge": 1507466,
+    "municipio": "São João da Ponta",
+    "focos_ref_2025": 14
+  },
+  {
+    "codigo_ibge": 1507474,
+    "municipio": "São João de Pirabas",
+    "focos_ref_2025": 42
+  },
+  {
+    "codigo_ibge": 1507508,
+    "municipio": "São João do Araguaia",
+    "focos_ref_2025": 58
+  },
+  {
+    "codigo_ibge": 1507607,
+    "municipio": "São Miguel do Guamá",
+    "focos_ref_2025": 41
+  },
+  {
+    "codigo_ibge": 1507706,
+    "municipio": "São Sebastião da Boa Vista",
+    "focos_ref_2025": 2
+  },
+  {
+    "codigo_ibge": 1507755,
+    "municipio": "Sapucaia",
+    "focos_ref_2025": 19
+  },
+  {
+    "codigo_ibge": 1507805,
+    "municipio": "Senador José Porfírio",
+    "focos_ref_2025": 344
+  },
+  {
+    "codigo_ibge": 1507904,
+    "municipio": "Soure",
+    "focos_ref_2025": 4
+  },
+  {
+    "codigo_ibge": 1507953,
+    "municipio": "Tailândia",
+    "focos_ref_2025": 230
+  },
+  {
+    "codigo_ibge": 1507961,
+    "municipio": "Terra Alta",
+    "focos_ref_2025": 8
+  },
+  {
+    "codigo_ibge": 1507979,
+    "municipio": "Terra Santa",
+    "focos_ref_2025": 55
+  },
+  {
+    "codigo_ibge": 1508001,
+    "municipio": "Tomé-Açu",
+    "focos_ref_2025": 258
+  },
+  {
+    "codigo_ibge": 1508035,
+    "municipio": "Tracuateua",
+    "focos_ref_2025": 36
+  },
+  {
+    "codigo_ibge": 1508050,
+    "municipio": "Trairão",
+    "focos_ref_2025": 141
+  },
+  {
+    "codigo_ibge": 1508084,
+    "municipio": "Tucumã",
+    "focos_ref_2025": 38
+  },
+  {
+    "codigo_ibge": 1508100,
+    "municipio": "Tucuruí",
+    "focos_ref_2025": 69
+  },
+  {
+    "codigo_ibge": 1508126,
+    "municipio": "Ulianópolis",
+    "focos_ref_2025": 219
+  },
+  {
+    "codigo_ibge": 1508159,
+    "municipio": "Uruará",
+    "focos_ref_2025": 297
+  },
+  {
+    "codigo_ibge": 1508209,
+    "municipio": "Vigia",
+    "focos_ref_2025": 4
+  },
+  {
+    "codigo_ibge": 1508308,
+    "municipio": "Viseu",
+    "focos_ref_2025": 146
+  },
+  {
+    "codigo_ibge": 1508357,
+    "municipio": "Vitória do Xingu",
+    "focos_ref_2025": 63
+  },
+  {
+    "codigo_ibge": 1508407,
+    "municipio": "Xinguara",
+    "focos_ref_2025": 34
+  }
+]
