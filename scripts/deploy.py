@@ -1,3 +1,67 @@
+"""AWS Academy us-east-1: preflight sem escrita e deploy por CloudFormation."""
+import argparse
+import hashlib
+import ipaddress
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+import gzip
+import tarfile
+
+ROOT = Path(__file__).resolve().parents[1]
+REGION = "us-east-1"
+PROFILE = "learner-lab"
+
+
+def aws(*args, timeout=120, json_response=True):
+    r = subprocess.run(["aws", "--profile", PROFILE, "--region", REGION, "--no-cli-pager",
+                        "--output", "json", *map(str,args)], capture_output=True, text=True, timeout=timeout)
+    if r.returncode:
+        raise RuntimeError(r.stderr.strip() or r.stdout.strip())
+    if not json_response:
+        if r.stdout.strip():
+            print(r.stdout.strip())
+        return {}
+    return json.loads(r.stdout) if r.stdout.strip() else {}
+
+
+def subnets():
+    default = aws("ec2", "describe-vpcs", "--filters", "Name=is-default,Values=true")["Vpcs"]
+    if len(default) != 1:
+        raise ValueError("VPC padrão não encontrada. Não criamos rede automaticamente neste Lab.")
+    vpc = default[0]["VpcId"]
+    items = aws("ec2", "describe-subnets", "--filters", f"Name=vpc-id,Values={vpc}")["Subnets"]
+    tables = aws("ec2", "describe-route-tables", "--filters", f"Name=vpc-id,Values={vpc}")["RouteTables"]
+    main = next((t for t in tables if any(a.get("Main") for a in t["Associations"])), {})
+    by_zone = {}
+    for item in sorted(items, key=lambda s: (s["AvailabilityZone"], not s["DefaultForAz"], s["SubnetId"])):
+        sid = item["SubnetId"]
+        table = next((t for t in tables if any(a.get("SubnetId") == sid for a in t["Associations"])), main)
+        public = any(r.get("DestinationCidrBlock") == "0.0.0.0/0" and r.get("State") == "active"
+                     and r.get("GatewayId", "").startswith("igw-") for r in table.get("Routes", []))
+        if public and item["State"] == "available" and item["AvailableIpAddressCount"] >= 4:
+            by_zone.setdefault(item["AvailabilityZone"], sid)
+    if len(by_zone) < 2:
+        raise ValueError("A VPC padrão não tem duas sub-redes públicas disponíveis em AZs distintas.")
+    return vpc, list(by_zone.items())[:2]
+
+
+def bundle(path):
+    inputs = [ROOT/"shared.py", ROOT/"focos.py", *(ROOT/"dados").iterdir(),
+              *(ROOT/"api").glob("*.py"), ROOT/"api/index.html", *(ROOT/"worker").glob("*.py")]
+    with path.open("wb") as raw, gzip.GzipFile(filename="",mode="wb",fileobj=raw,mtime=0) as gz:
+        with tarfile.open(fileobj=gz,mode="w") as tar:
+            for file in sorted(inputs):
+                info = tar.gettarinfo(str(file), str(file.relative_to(ROOT)).replace(os.sep, "/"))
+                info.uid = info.gid = info.mtime = 0
+                info.uname = info.gname = ""
+                with file.open("rb") as f:
+                    tar.addfile(info,f)
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
 
 
 def spec(bucket, release, vpc, zones, cidr, ami):
@@ -124,3 +188,10 @@ def main():
     print(json.dumps(get_stack(args.stack),indent=2))
     print("Dimensionamento: 3 t3.micro e 3 discos gp3 de 8 GiB; SQS/S3 por uso; 3 IPv4 públicos.")
     print("O resultado da stack não comprova que o código iniciou. Teste /health e um pedido pequeno.")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (RuntimeError,ValueError,KeyError,subprocess.TimeoutExpired) as exc:
+        raise SystemExit(f"Não foi possível concluir: {exc}")

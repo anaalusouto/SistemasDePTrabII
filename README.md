@@ -1,12 +1,12 @@
 # Queimadas no Pará | implementação para teste no Learner Lab
 
-**Situação:** o núcleo, a API HTTP, a entrega repetida e a recuperação foram testados localmente com dados reais e adaptadores simulados. Nenhum recurso foi provisionado ou medido na AWS. O script de deploy depende das permissões e do saldo do teu Learner Lab. A equipe deve revisar as escolhas, validar o que rodou e redigir seu próprio PDF.
+**Validação no Learner Lab (us-east-1):** 144 municípios e 18.367 focos de 2025 nos dois cenários. Uma execução de ponta a ponta levou 46,836 s com um worker e 21,145 s com dois (2,22×). No ensaio separado de interrupção, o outro worker concluiu na segunda tentativa após 60,85 s, com uma única saída de 823 focos em Pacajá. A pausa controlada do ensaio de falha não integra o benchmark.
 
 ## 1. Onde eu começo? PowerShell no Windows
 
-1. Extraia este ZIP. Abra a pasta extraída que contém este README. Na barra de endereço do Explorador, digite `powershell` e pressione Enter.
+1. Clone o repositório ou baixe e extraia o ZIP pelo GitHub. Abra a pasta que contém este README. Na barra de endereço do Explorador, digite `powershell` e pressione Enter.
 2. Confira `py -3 --version` (Python 3.10+) e `aws --version` (AWS CLI v2). [Instalação da AWS CLI no Windows](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html).
-3. No [Learner Lab](https://awsacademy.instructure.com/courses/186501/modules/items/18435503), rode **Start Lab**; espere ficar verde. Em **AWS Details**, abra a área **AWS CLI / Show**. Sem mandar valores pelo chat, adicione os três campos temporários (`aws_access_key_id`, `aws_secret_access_key`, `aws_session_token`) à seção **[learner-lab]** no arquivo `$HOME\.aws\credentials`. Se o texto copiado vier com `[default]`, mude somente esse cabeçalho para `[learner-lab]`. Não altere outros perfis. Se a pasta ainda não existir, execute `New-Item -ItemType Directory -Force (Join-Path $HOME '.aws')`, depois `notepad (Join-Path $HOME '.aws\credentials')`. Salve com nome **credentials**, sem `.txt`; nunca dentro da pasta do projeto. Ao iniciar nova sessão, atualize as três credenciais.
+3. No AWS Academy Learner Lab, rode **Start Lab**; espere ficar verde. Em **AWS Details**, abra a área **AWS CLI / Show**. Sem mandar valores pelo chat, adicione os três campos temporários (`aws_access_key_id`, `aws_secret_access_key`, `aws_session_token`) à seção **[learner-lab]** no arquivo `$HOME\.aws\credentials`. Se o texto copiado vier com `[default]`, mude somente esse cabeçalho para `[learner-lab]`. Não altere outros perfis. Se a pasta ainda não existir, execute `New-Item -ItemType Directory -Force (Join-Path $HOME '.aws')`, depois `notepad (Join-Path $HOME '.aws\credentials')`. Salve com nome **credentials**, sem `.txt`; nunca dentro da pasta do projeto. Ao iniciar nova sessão, atualize as três credenciais.
 4. Antes de criar qualquer recurso, execute:
 
 ```powershell
@@ -18,7 +18,7 @@ O segundo comando só lê. Ele verifica autenticação, região `us-east-1`, dua
 
 ## 2. Deploy (é você que roda)
 
-Confira o saldo e o tempo restantes no Lab. A implantação cria **3 EC2 t3.micro**, **3 discos gp3 de 8 GiB**, **3 IPv4 públicos**, uma fila SQS Standard, fila de erros e um bucket S3 privado. Sem NAT Gateway ou banco reservado. Leve essas quantidades, as horas efetivas de uso, volume S3 e operações S3/SQS ao [AWS Pricing Calculator](https://calculator.aws/); salve seu próprio link. Este pacote não inclui estimativa monetária ou velocidade inventada.
+Confira o saldo e o tempo restantes no Lab. A implantação cria **3 EC2 t3.micro**, **3 discos gp3 de 8 GiB**, **3 IPv4 públicos**, uma fila SQS Standard, fila de erros e um bucket S3 privado. Sem NAT Gateway ou banco reservado. A [estimativa salva no AWS Pricing Calculator](https://calculator.aws/#/estimate?id=de25c71e475eceb3a6daa7d69db0baaa79cd3c29) é de US$ 35,93/mês para 730 horas por instância, com premissas de uso de S3 e SQS. É uma projeção, não o consumo de créditos do Lab.
 
 Passe seu **IPv4 público atual** com máscara `/32`, não o IP local `192.168.x.x`. A API HTTP de demonstração fica acessível só por esse endereço. Não use `0.0.0.0/0`. Não há SSH, credenciais na aplicação ou bucket público.
 
